@@ -1,0 +1,14 @@
+.header{
+    background-color: rgb(132, 209, 125);
+    border-radius: 30px;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    gap: 40%;
+    padding:5px 5px 5px 5px;
+}
+
+
+.csini{
+    font-family: 'Playwrite FR Moderne', cursive;
+}
