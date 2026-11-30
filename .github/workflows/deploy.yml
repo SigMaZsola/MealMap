@@ -2,26 +2,40 @@ name: Deploy
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check files
+        run: |
+          pwd
+          ls -la
+          ls -la MealMap
+          test -f MealMap/package.json
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: 'npm'
 
-      - run: npm ci
-      - run: npm run build
+      - name: Install
+        run: npm ci --prefix ./MealMap
 
-      - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      - name: Build
+        run: npm run build --prefix ./MealMap
+
+      - name: FTP Deploy
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USER }}
           password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: dist/
+          local-dir: ./MealMap/dist/
           server-dir: /
