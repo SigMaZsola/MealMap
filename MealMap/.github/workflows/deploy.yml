@@ -1,46 +1,25 @@
-
 name: Deploy
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Find project
-        run: |
-          echo "Current directory:"
-          pwd
-          echo "Project files:"
-          find . -maxdepth 4 -name package.json -print
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 24
-
-      - name: Install dependencies
-        run: |
-          cd MealMap
-          npm ci
-
-      - name: Build
-        run: |
-          cd MealMap
-          npm run build
-
-      - name: FTP Deploy
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+          cache: "npm"
+      - run: npm ci
+      - run: npm run build
+      
+      - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USER }}
           password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./MealMap/dist/
+          local-dir: dist/
           server-dir: /
