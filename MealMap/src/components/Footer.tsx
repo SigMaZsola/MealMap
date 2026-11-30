@@ -1,10 +1,19 @@
 
 import style from './Footer.module.css'
 
-const Footer = () => {
+interface FooterProps {
+  onFilterClick: () => void
+}
+
+const Footer = ({ onFilterClick }: FooterProps) => {
   return (
     <div className={style.footer}>
-        <div className={style.search}></div>
+        <button
+          type="button"
+          className={style.search}
+          aria-label="Open filters"
+          onClick={onFilterClick}
+        />
         <div className={style.mypan}></div>
         <div className={style.mealmap}></div>
     </div>

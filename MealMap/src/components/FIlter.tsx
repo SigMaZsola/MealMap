@@ -1,8 +1,9 @@
 
+import styles from './Filter.module.css'
 
 const FIlter = () => {
   return (
-    <div>FIlter</div>
+    <div className={styles.filter}>Filter</div>
   )
 }
 

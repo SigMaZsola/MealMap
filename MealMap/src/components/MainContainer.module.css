@@ -6,3 +6,23 @@
     height: 80vh;
     margin: auto;
 }
+
+.pageContent{
+    width: 100%;
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pageContent > *{
+    width: 100%;
+}
+
+.visiblePage{
+    width: 100%;
+}
+
+.hiddenPage{
+    display: none;
+}

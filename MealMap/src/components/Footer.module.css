@@ -28,7 +28,7 @@
 
     }
 
-    .footer > div{
+    .footer > *{
         position: relative;
         top: -18px;
         transition: transform 160ms ease;
@@ -41,6 +41,9 @@
         background-position: center;
         width: 300px;
         height: 120px;
+        padding: 0;
+        border: 0;
+        background-color: transparent;
     }
 
         .mypan{

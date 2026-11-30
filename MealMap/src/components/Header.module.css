@@ -6,7 +6,7 @@
     grid-template-columns: 1fr auto 1fr;
 }
 
-.header > :first-child{
+.bookIcon{
     justify-self: start;
     background-image: url(../assets/recipe_book.png);
     background-size: cover;
@@ -14,22 +14,24 @@
     width: 100px;
     height: 80px;
     margin-left: 30px;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
 }
 
 .header > :nth-child(2){
     justify-self: center;
 }
 
-.header > :last-child{
+.chatIcon{
     justify-self: end;
     margin-right: 30px;
-        background-image: url(../assets/chat_bubble.png);
+    background-image: url(../assets/chat_bubble.png);
     background-size: cover;
     background-position: center;
     width: 100px;
     height: 80px;
     margin-left: 30px;
-
 }
 .csini{
     font-family: 'Playwrite FR Moderne', cursive;
