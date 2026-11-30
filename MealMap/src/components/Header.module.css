@@ -8,6 +8,7 @@
 
 .header > :first-child{
     justify-self: start;
+    margin-left: 30px;
 }
 
 .header > :nth-child(2){
@@ -16,6 +17,8 @@
 
 .header > :last-child{
     justify-self: end;
+    margin-right: 30px;
+
 }
 .csini{
     font-family: 'Playwrite FR Moderne', cursive;

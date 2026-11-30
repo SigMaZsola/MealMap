@@ -1,0 +1,59 @@
+.footer{
+    width: 100vw;
+    height: 100px;
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+    background-color: beige;
+    align-items: center;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+
+
+}
+    .footer > :first-child{
+    justify-self: start;
+    margin-left: 100px;
+    margin-bottom: 1800px;
+    }
+
+    .footer > :nth-child(2){
+        justify-self: center;
+    margin-bottom: 1800px;
+
+
+    }
+
+    .footer > :last-child{
+        justify-self: end;
+        margin-right: 100px;
+    margin-bottom: 1800px;
+
+
+    }
+
+    .search{
+        background-image: url("../assets/search.png");
+        background-size:contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        width: 300px;
+        height: 120px;
+    }
+
+        .mypan{
+        background-image: url("../assets/my_pan.png");
+        background-size:contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        width: 300px;
+        height: 120px;
+    }
+        .mealmap{
+        background-image: url("../assets/mealmap.png");
+        background-size:contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        width: 300px;
+        height: 120px;
+    }
