@@ -1,31 +1,39 @@
+
 name: Deploy
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: ./MealMap
-    steps:
-      - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: 'npm'
-          cache-dependency-path: ./MealMap/package-lock.json
+          cache: npm
+          cache-dependency-path: MealMap/package-lock.json
 
-      - run: npm ci
-      - run: npm run build
+      - name: Install dependencies
+        working-directory: ./MealMap
+        run: npm ci
 
-      - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      - name: Build project
+        working-directory: ./MealMap
+        run: npm run build
+
+      - name: Deploy via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USER }}
           password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: MealMap/dist/
+          local-dir: ./MealMap/dist/
           server-dir: /
