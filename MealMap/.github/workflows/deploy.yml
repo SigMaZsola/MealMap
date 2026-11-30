@@ -11,25 +11,32 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Find project
+        run: |
+          echo "Current directory:"
+          pwd
+          echo "Project files:"
+          find . -maxdepth 4 -name package.json -print
+
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
-          cache-dependency-path: MealMap/package-lock.json
 
       - name: Install dependencies
-        working-directory: ./MealMap
-        run: npm ci
+        run: |
+          cd MealMap
+          npm ci
 
-      - name: Build project
-        working-directory: ./MealMap
-        run: npm run build
+      - name: Build
+        run: |
+          cd MealMap
+          npm run build
 
-      - name: Deploy via FTP
+      - name: FTP Deploy
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
