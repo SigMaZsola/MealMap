@@ -1,15 +1,10 @@
 
 import { useEffect, useState } from "react";
 import styles from './RecipeCardContainer.module.css'
+import type { Meal, RecipeFilters } from './recipeTypes'
 
-interface Meal {
+interface MealSummary {
   idMeal: string;
-  strMeal: string;
-  strMealThumb: string;
-  strCategory: string;
-  strArea: string;
-  strInstructions: string;
-  [key: string]: string;
 }
 
 async function fetchRandomMeals(): Promise<Meal[]> {
@@ -30,29 +25,91 @@ async function fetchRandomMeals(): Promise<Meal[]> {
   return results.filter((meal): meal is Meal => meal !== null);
 }
 
-const RecipeCardContainer = () => {
+async function fetchMealDetails(ids: string[]): Promise<Meal[]> {
+  const meals: (Meal | null)[] = Array.from({ length: ids.length }, () => null)
+  let nextIndex = 0
+
+  await Promise.all(Array.from({ length: Math.min(8, ids.length) }, async () => {
+    while (nextIndex < ids.length) {
+      const index = nextIndex++
+      const response = await fetch(
+        `https://www.themealdb.com/api/json/v1/1/lookup.php?i=${encodeURIComponent(ids[index])}`
+      )
+      if (!response.ok) {
+        throw new Error(`Recipe request failed: ${response.status}`)
+      }
+
+      const data: { meals?: Meal[] | null } = await response.json()
+      meals[index] = data.meals?.[0] ?? null
+    }
+  }))
+
+  return meals.filter((meal): meal is Meal => meal !== null)
+}
+
+async function fetchFilteredMeals(filters: RecipeFilters): Promise<Meal[]> {
+  const selectedFilters = [
+    filters.area ? { key: 'a', value: filters.area } : null,
+    filters.category ? { key: 'c', value: filters.category } : null,
+    filters.ingredient ? { key: 'i', value: filters.ingredient } : null,
+  ].filter((filter): filter is { key: string; value: string } => filter !== null)
+
+  let meals: Meal[]
+  if (selectedFilters.length === 0) {
+    meals = await fetchRandomMeals()
+  } else {
+    const filterResults = await Promise.all(selectedFilters.map(async ({ key, value }) => {
+      const response = await fetch(
+        `https://www.themealdb.com/api/json/v1/1/filter.php?${key}=${encodeURIComponent(value)}`
+      )
+      if (!response.ok) {
+        throw new Error(`Recipe filter request failed: ${response.status}`)
+      }
+
+      const data: { meals?: MealSummary[] | null } = await response.json()
+      return data.meals ?? []
+    }))
+
+    const [firstResult, ...otherResults] = filterResults
+    const matchingIds = firstResult
+      .filter(({ idMeal }) => otherResults.every((result) =>
+        result.some((meal) => meal.idMeal === idMeal)
+      ))
+      .map(({ idMeal }) => idMeal)
+
+    meals = await fetchMealDetails(matchingIds)
+  }
+
+  if (filters.allergies.length === 0) return meals
+
+  return meals.filter((meal) => {
+    const ingredients = Array.from({ length: 20 }, (_, index) =>
+      meal[`strIngredient${index + 1}`]?.trim().toLocaleLowerCase() ?? ''
+    )
+    return !filters.allergies.some((allergy) =>
+      ingredients.some((ingredient) => ingredient.includes(allergy))
+    )
+  })
+}
+
+interface RecipeCardContainerProps {
+  filters: RecipeFilters | null;
+}
+
+const RecipeCardContainer = ({ filters }: RecipeCardContainerProps) => {
   const [meals, setMeals] = useState<Meal[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
-  async function getRecipes() {
-    setLoading(true);
-    setError(null);
-
-    try {
-      setMeals(await fetchRandomMeals());
-    } catch (error) {
-      console.error("Recipe loading error:", error);
-      setError("Could not load recipes. Please try again.");
-    } finally {
-      setLoading(false);
-    }
-  }
+  const [retry, setRetry] = useState(0)
 
   useEffect(() => {
     let active = true;
 
-    fetchRandomMeals()
+    setLoading(true)
+    setError(null)
+
+    const loadMeals = filters ? fetchFilteredMeals(filters) : fetchRandomMeals()
+    loadMeals
       .then((recipes) => {
         if (active) setMeals(recipes);
       })
@@ -67,14 +124,14 @@ const RecipeCardContainer = () => {
     return () => {
       active = false;
     };
-  }, []);
+  }, [filters, retry]);
 
   if (loading) return <p>Loading recipe...</p>;
   if (error) {
     return (
       <>
         <p>{error}</p>
-        <button onClick={getRecipes}>Try again</button>
+        <button onClick={() => setRetry((current) => current + 1)}>Try again</button>
       </>
     );
   }
@@ -82,7 +139,7 @@ const RecipeCardContainer = () => {
     return (
       <>
         <p>No recipes found.</p>
-        <button onClick={getRecipes}>Try again</button>
+        <button onClick={() => setRetry((current) => current + 1)}>Try again</button>
       </>
     );
   }

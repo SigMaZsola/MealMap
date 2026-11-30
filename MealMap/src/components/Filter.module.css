@@ -1,7 +1,66 @@
 .filter{
+    box-sizing: border-box;
     display: grid;
-    place-items: center;
-    width: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    width: 90%;
     min-height: 60vh;
-    font-size: 2rem;
+    background-color: beige;
+    border-radius: 50px;
+    border: 15px solid rgb(185, 76, 36);
+    margin: auto;
+    margin-top: 10px;
+    padding: 28px;
+    align-content: start;
+    font-size: 1rem;
+}
+
+.field{
+    display: grid;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.field select,
+.field input{
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 12px;
+    border: 1px solid rgb(185, 76, 36);
+    border-radius: 12px;
+    background-color: white;
+    font: inherit;
+}
+
+.field select:disabled{
+    opacity: 0.65;
+}
+
+.hint,
+.status{
+    font-size: 0.875rem;
+    font-weight: 400;
+}
+
+.searchbtn{
+    justify-self: start;
+    align-self: end;
+    background-color: rgb(214, 92, 58);
+    color: white;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 1rem;
+    padding: 10px 18px;
+    border-radius: 15px;
+    border: 0;
+}
+
+.searchbtn:disabled{
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.error{
+    grid-column: 1 / -1;
+    color: #a32116;
 }
