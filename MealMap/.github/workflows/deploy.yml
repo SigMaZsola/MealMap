@@ -7,6 +7,9 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./MealMap
     steps:
       - uses: actions/checkout@v4
 
@@ -14,6 +17,7 @@ jobs:
         with:
           node-version: 24
           cache: 'npm'
+          cache-dependency-path: ./MealMap/package-lock.json
 
       - run: npm ci
       - run: npm run build
@@ -23,5 +27,5 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USER }}
           password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: dist/
+          local-dir: MealMap/dist/
           server-dir: /
