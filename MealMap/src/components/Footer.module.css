@@ -14,22 +14,24 @@
     .footer > :first-child{
     justify-self: start;
     margin-left: 100px;
-    margin-bottom: 1800px;
     }
 
     .footer > :nth-child(2){
         justify-self: center;
-    margin-bottom: 1800px;
-
 
     }
 
     .footer > :last-child{
         justify-self: end;
         margin-right: 100px;
-    margin-bottom: 1800px;
 
 
+    }
+
+    .footer > div{
+        position: relative;
+        top: -18px;
+        transition: transform 160ms ease;
     }
 
     .search{
@@ -57,3 +59,7 @@
         width: 300px;
         height: 120px;
     }
+
+.footer > div:hover{
+    transform: scale(1.1);
+}

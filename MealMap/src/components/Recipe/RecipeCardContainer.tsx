@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import styles from './RecipeCardContainer.module.css'
 
 interface Meal {
   idMeal: string;
@@ -89,13 +90,7 @@ const RecipeCardContainer = () => {
   return (
     <div>
       <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-          gap: "16px",
-          maxHeight: "60vh",
-          overflowY: "auto",
-        }}
+        className={styles.container}
       >
         {meals.map((meal, mealIndex) => {
           const ingredients = Array.from({ length: 20 }, (_, i) => {
@@ -106,18 +101,26 @@ const RecipeCardContainer = () => {
           }).filter((item) => item !== null);
 
           return (
-            <div className="recipe-card" key={`${meal.idMeal}-${mealIndex}`}>
-              <img src={meal.strMealThumb} alt={meal.strMeal} width="300" />
-              <h2>{meal.strMeal}</h2>
-              <p>{meal.strCategory} | {meal.strArea}</p>
-              <h3>Ingredients</h3>
-              {ingredients.map((item, index) => (
-                <div key={`${meal.idMeal}-${index}`}>
-                  {item.ingredient} - {item.amount}
-                </div>
-              ))}
-              <h3>Instructions</h3>
-              <p>{meal.strInstructions}</p>
+            <div className={styles.card} key={`${meal.idMeal}-${mealIndex}`}>
+              
+              <img
+                className={styles.image}
+                src={meal.strMealThumb}
+                alt={meal.strMeal}
+              />
+              <div className={styles.details}>
+                <div className={styles.number}><i><b>#{mealIndex+1}</b></i></div>
+                <h2>{meal.strMeal}</h2>
+                <p>{meal.strCategory} | {meal.strArea}</p>
+                <h3>Ingredients</h3>
+                {ingredients.map((item, index) => (
+                  <div key={`${meal.idMeal}-${index}`}>
+                    {item.ingredient} - {item.amount}
+                  </div>
+                ))}
+                {/* <h3>Instructions</h3>
+                <p>{meal.strInstructions}</p> */}
+              </div>
             </div>
           );
         })}

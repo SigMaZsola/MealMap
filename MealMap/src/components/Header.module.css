@@ -8,6 +8,11 @@
 
 .header > :first-child{
     justify-self: start;
+    background-image: url(../assets/recipe_book.png);
+    background-size: cover;
+    background-position: center;
+    width: 100px;
+    height: 80px;
     margin-left: 30px;
 }
 
@@ -18,6 +23,12 @@
 .header > :last-child{
     justify-self: end;
     margin-right: 30px;
+        background-image: url(../assets/chat_bubble.png);
+    background-size: cover;
+    background-position: center;
+    width: 100px;
+    height: 80px;
+    margin-left: 30px;
 
 }
 .csini{

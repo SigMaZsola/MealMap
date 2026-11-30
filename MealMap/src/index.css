@@ -3,3 +3,12 @@
   padding: 1px
 }
 
+button{
+  cursor: pointer;
+  transition: transform 160ms ease;
+}
+
+button:hover{
+  transform: scale(1.1);
+}
+
