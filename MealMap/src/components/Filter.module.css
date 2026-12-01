@@ -4,7 +4,7 @@
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 20px;
     width: 90%;
-    height: 60vh;
+    height: 100%;
     background-color: beige;
     border-radius: 50px;
     border: 15px solid rgb(185, 76, 36);
