@@ -9,17 +9,19 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     box-sizing: border-box;
+
 }
 
 .footer > :first-child,
 .footer > :nth-child(2),
 .footer > :last-child{
     justify-self: center;
+    
 }
 
 .footer > *{
     position: relative;
-    top: -18px;
+    top: -48px;
     transition: transform 160ms ease;
 }
 
@@ -31,6 +33,7 @@
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
+
 }
 
 .search{
